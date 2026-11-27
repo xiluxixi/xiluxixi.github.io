@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+    <!-- title -->
+<!-- keywords -->
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="author" content="John Doe">
+    <meta name="renderer" content="webkit">
+    <meta name="copyright" content="John Doe">
+        <meta name="keywords" content="hexo,hexo-theme,hexo-blog">
+    <meta name="description" content="">
+    <meta name="description" content="七神分析首先看抓到的请求头了解一下什么是七神协议，抓包使用的是reqable移动端和pc端，绕过验证直接hook 注册验证回调函数SSL_CTX_set_custom_verify，在libsscronet.so当中，参数就是要注册的回调函数，这个回调函数的返回值为0表示验证成功 1234567891011121314function hook1()&#123;    let SSL_CTX_se">
+<meta property="og:type" content="article">
+<meta property="og:title" content="抖音七神分析">
+<meta property="og:url" content="http://example.com/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/index.html">
+<meta property="og:site_name" content="空屋">
+<meta property="og:description" content="七神分析首先看抓到的请求头了解一下什么是七神协议，抓包使用的是reqable移动端和pc端，绕过验证直接hook 注册验证回调函数SSL_CTX_set_custom_verify，在libsscronet.so当中，参数就是要注册的回调函数，这个回调函数的返回值为0表示验证成功 1234567891011121314function hook1()&#123;    let SSL_CTX_se">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="http://example.com/images/image-20261114220423413.png">
+<meta property="og:image" content="http://example.com/images/image-20261114220505544.png">
+<meta property="og:image" content="http://example.com/images/image-20261114220921943.png">
+<meta property="article:published_time" content="2026-11-12T05:53:29.000Z">
+<meta property="article:modified_time" content="2026-11-14T14:24:01.995Z">
+<meta property="article:author" content="John Doe">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/images/image-20261114220423413.png">
+    <meta http-equiv="Cache-control" content="no-cache">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <link rel="icon" href="/assets/favicon.ico">
+    <title>抖音七神分析 · Empty House</title>
+    <!-- /*! loadCSS. [c]2017 Filament Group, Inc. MIT License */
+/* This file is meant as a standalone workflow for
+- testing support for link[rel=preload]
+- enabling async CSS loading in browsers that do not support rel=preload
+- applying rel preload css once loaded, whether supported or not.
+*/ -->
+<script>
+    (function (w) {
+        'use strict'
+        // rel=preload support test
+        if (!w.loadCSS) {
+            w.loadCSS = function () {}
+        }
+        // define on the loadCSS obj
+        var rp = (loadCSS.relpreload = {})
+        // rel=preload feature support test
+        // runs once and returns a function for compat purposes
+        rp.support = (function () {
+            var ret
+            try {
+                ret = w.document.createElement('link').relList.supports('preload')
+            } catch (e) {
+                ret = false
+            }
+            return function () {
+                return ret
+            }
+        })()
+
+        // if preload isn't supported, get an asynchronous load by using a non-matching media attribute
+        // then change that media back to its intended value on load
+        rp.bindMediaToggle = function (link) {
+            // remember existing media attr for ultimate state, or default to 'all'
+            var finalMedia = link.media || 'all'
+
+            function enableStylesheet() {
+                link.media = finalMedia
+            }
+
+            // bind load handlers to enable media
+            if (link.addEventListener) {
+                link.addEventListener('load', enableStylesheet)
+            } else if (link.attachEvent) {
+                link.attachEvent('onload', enableStylesheet)
+            }
+
+            // Set rel and non-applicable media type to start an async request
+            // note: timeout allows this to happen async to let rendering continue in IE
+            setTimeout(function () {
+                link.rel = 'stylesheet'
+                link.media = 'only x'
+            })
+            // also enable media after 3 seconds,
+            // which will catch very old browsers (android 2.x, old firefox) that don't support onload on link
+            setTimeout(enableStylesheet, 3000)
+        }
+
+        // loop through link elements in DOM
+        rp.poly = function () {
+            // double check this to prevent external calls from running
+            if (rp.support()) {
+                return
+            }
+            var links = w.document.getElementsByTagName('link')
+            for (var i = 0; i < links.length; i++) {
+                var link = links[i]
+                // qualify links to those with rel=preload and as=style attrs
+                if (
+                    link.rel === 'preload' &&
+                    link.getAttribute('as') === 'style' &&
+                    !link.getAttribute('data-loadcss')
+                ) {
+                    // prevent rerunning on link
+                    link.setAttribute('data-loadcss', true)
+                    // bind listeners to toggle media back
+                    rp.bindMediaToggle(link)
+                }
+            }
+        }
+
+        // if unsupported, run the polyfill
+        if (!rp.support()) {
+            // run once at least
+            rp.poly()
+
+            // rerun poly on an interval until onload
+            var run = w.setInterval(rp.poly, 500)
+            if (w.addEventListener) {
+                w.addEventListener('load', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            } else if (w.attachEvent) {
+                w.attachEvent('onload', function () {
+                    rp.poly()
+                    w.clearInterval(run)
+                })
+            }
+        }
+
+        // commonjs
+        if (typeof exports !== 'undefined') {
+            exports.loadCSS = loadCSS
+        } else {
+            w.loadCSS = loadCSS
+        }
+    })(typeof global !== 'undefined' ? global : this)
+</script>
+
+    <style type="text/css">
+    @font-face {
+        font-family: 'Oswald-Regular';
+        src: url("/font/Oswald-Regular.ttf");
+    }
+
+    body {
+        margin: 0;
+    }
+
+    header,
+    footer,
+    .footer-fixed-btn,
+    .sidebar,
+    .container,
+    .site-intro-meta,
+    .toc-wrapper {
+        display: none;
+    }
+
+    .site-intro {
+        position: relative;
+        z-index: 3;
+        width: 100%;
+        /* height: 50vh; */
+        overflow: hidden;
+    }
+
+    .site-intro-placeholder {
+        position: absolute;
+        z-index: -2;
+        top: 0;
+        left: 0;
+        width: calc(100% + 300px);
+        height: 100%;
+        background: repeating-linear-gradient(
+            -45deg,
+            #444 0,
+            #444 80px,
+            #333 80px,
+            #333 160px
+        );
+        background-position: center center;
+        transform: translate3d(-226px, 0, 0);
+        animation: gradient-move 2.5s ease-out 0s infinite;
+    }
+
+    @keyframes gradient-move {
+        0% {
+            transform: translate3d(-226px, 0, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+</style>
+
+    <link id="stylesheet-fancybox" rel="preload" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-base" rel="preload" href="/css/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link id="stylesheet-mobile" rel="preload" href="/css/mobile.css" as="style" onload="this.onload=null;this.rel='stylesheet';this.media='screen and (max-width: 960px)'">
+    <link id="stylesheet-theme-dark" rel="preload" href="/css/dark.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload" href="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" as="script">
+    <link rel="preload" href="/scripts/main.js" as="script">
+    <link rel="preload" href="/font/Oswald-Regular.ttf" as="font" crossorigin>
+    <link rel="preload" href="https://at.alicdn.com/t/font_327081_1dta1rlogw17zaor.woff" as="font" crossorigin>
+    <!-- algolia -->
+    <!-- 百度统计  -->
+    <!-- 谷歌统计  -->
+    <!-- Google tag (gtag.js) -->
+<meta name="generator" content="Hexo 8.1.1"><link rel="alternate" href="/atom.xml" title="空屋" type="application/atom+xml">
+</head>
+
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
+    <script type="text/javascript">
+        if (typeof window.$ == undefined) {
+            console.warn('jquery load from jsdelivr failed, will load local script')
+            document.write('<script src="/lib/jquery.min.js" />')
+        }
+    </script>
+        <body class="post-body">
+        <!-- header -->
+        <header class="header header-mobile">
+    <!-- top read progress line -->
+    <div class="header-element">
+        <div class="read-progress"></div>
+    </div>
+    <!-- sidebar menu button -->
+    <div class="header-element">
+        <div class="header-sidebar-menu">
+            <div style="padding-left: 1px;">&#xe775;</div>
+        </div>
+    </div>
+    <!-- header actions -->
+    <div class="header-actions">
+        <!-- theme mode switch button -->
+        <span class="header-theme-btn header-element">
+            <i class="fas fa-adjust"></i>
+        </span>
+        <!-- back to home page text -->
+        <span class="home-link header-element">
+            <a href="/">Empty House</a>
+        </span>
+    </div>
+    <!-- toggle banner -->
+    <div class="banner">
+        <div class="blog-title header-element">
+            <a href="/">Empty House</a>
+        </div>
+        <div class="post-title header-element">
+            <a href="#" class="post-name">抖音七神分析</a>
+        </div>
+    </div>
+</header>
+
+        <!-- fixed footer -->
+        <footer class="footer-fixed">
+    <!-- donate button -->
+
+    <!-- back to top button -->
+    <div class="footer-fixed-btn footer-fixed-btn--hidden back-top">
+        <div>&#xe639;</div>
+    </div>
+</footer>
+
+        <!-- wrapper -->
+        <div class="wrapper">
+            <div class="site-intro" style="    height:50vh;
+">
+    <!-- 主页  -->
+    <!-- 404页  -->
+    <div class="site-intro-placeholder"></div>
+    <div class="site-intro-img" style="background-image: url(/intro/post-bg.jpg)"></div>
+    <div class="site-intro-meta">
+        <!-- 标题  -->
+        <h1 class="intro-title">
+            <!-- 主页  -->
+                抖音七神分析
+            <!-- 404 -->
+        </h1>
+        <!-- 副标题 -->
+        <p class="intro-subtitle">
+            <!-- 主页副标题  -->
+            <!-- 404 -->
+        </p>
+        <!-- 文章页 meta -->
+            <div class="post-intros">
+                <!-- 文章页标签  -->
+                    <div class="post-intro-tags" >
+</div>
+
+                <!-- 文章字数统计 -->
+                    <div class="post-intro-read">
+                        <span>Word count: <span class="post-count word-count">721</span>Reading time: <span class="post-count reading-time">3 min</span></span>
+                    </div>
+                <div class="post-intro-meta">
+                    <!-- 撰写日期 -->
+                    <span class="iconfont-archer post-intro-calander">&#xe676;</span>
+                    <span class="post-intro-time">2026/11/12</span>
+                    <!-- busuanzi -->
+                        <span id="busuanzi_container_page_pv" class="busuanzi-pv">
+                            <span class="iconfont-archer post-intro-busuanzi">&#xe602;</span>
+                            <span id="busuanzi_value_page_pv"></span>
+                        </span>
+                    <!-- 文章分享 -->
+                    <span class="share-wrapper">
+                        <span class="iconfont-archer share-icon">&#xe71d;</span>
+                        <span class="share-text">Share</span>
+                        <ul class="share-list">
+                            <li class="iconfont-archer share-qr" data-type="qr">&#xe75b;
+                                <div class="share-qrcode"></div>
+                            </li>
+                            <li class="iconfont-archer" data-type="weibo">&#xe619;</li>
+                            <li class="iconfont-archer" data-type="qzone">&#xe62e;</li>
+                            <li class="iconfont-archer" data-type="twitter">&#xe634;</li>
+                            <li class="iconfont-archer" data-type="facebook">&#xe67a;</li>
+                        </ul>
+                    </span>
+                </div>
+            </div>
+    </div>
+</div>
+
+            <script>
+  // get user agent
+  function getBrowserVersions() {
+    var u = window.navigator.userAgent
+    return {
+      userAgent: u,
+      trident: u.indexOf('Trident') > -1, //IE内核
+      presto: u.indexOf('Presto') > -1, //opera内核
+      webKit: u.indexOf('AppleWebKit') > -1, //苹果、谷歌内核
+      gecko: u.indexOf('Gecko') > -1 && u.indexOf('KHTML') == -1, //火狐内核
+      mobile: !!u.match(/AppleWebKit.*Mobile.*/), //是否为移动终端
+      ios: !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/), //ios终端
+      android: u.indexOf('Android') > -1 || u.indexOf('Linux') > -1, //android终端或者uc浏览器
+      iPhone: u.indexOf('iPhone') > -1 || u.indexOf('Mac') > -1, //是否为iPhone或者安卓QQ浏览器
+      iPad: u.indexOf('iPad') > -1, //是否为iPad
+      webApp: u.indexOf('Safari') == -1, //是否为web应用程序，没有头部与底部
+      weixin: u.indexOf('MicroMessenger') == -1, //是否为微信浏览器
+      uc: u.indexOf('UCBrowser') > -1, //是否为android下的UC浏览器
+    }
+  }
+  var browser = {
+    versions: getBrowserVersions(),
+  }
+  console.log('userAgent: ' + browser.versions.userAgent)
+
+  // callback
+  function fontLoaded() {
+    console.log('font loaded')
+    if (document.getElementsByClassName('site-intro-meta')) {
+      document
+        .getElementsByClassName('intro-title')[0]
+        .classList.add('intro-fade-in')
+      document
+        .getElementsByClassName('intro-subtitle')[0]
+        .classList.add('intro-fade-in')
+      var postIntros = document.getElementsByClassName('post-intros')[0]
+      if (postIntros) {
+        postIntros.classList.add('post-fade-in')
+      }
+    }
+  }
+
+  // UC不支持跨域，所以直接显示
+  function asyncCb() {
+    if (browser.versions.uc) {
+      console.log('UCBrowser')
+      fontLoaded()
+    } else {
+      WebFont.load({
+        custom: {
+          families: ['Oswald-Regular'],
+        },
+        loading: function () {
+          // 所有字体开始加载
+          // console.log('font loading');
+        },
+        active: function () {
+          // 所有字体已渲染
+          fontLoaded()
+        },
+        inactive: function () {
+          // 字体预加载失败，无效字体或浏览器不支持加载
+          console.log('inactive: timeout')
+          fontLoaded()
+        },
+        timeout: 5000, // Set the timeout to two seconds
+      })
+    }
+  }
+
+  function asyncErr() {
+    console.warn('script load from CDN failed, will load local script')
+  }
+
+  // load webfont-loader async, and add callback function
+  function async(u, cb, err) {
+    var d = document,
+      t = 'script',
+      o = d.createElement(t),
+      s = d.getElementsByTagName(t)[0]
+    o.src = u
+    if (cb) {
+      o.addEventListener(
+        'load',
+        function (e) {
+          cb(null, e)
+        },
+        false
+      )
+    }
+    if (err) {
+      o.addEventListener(
+        'error',
+        function (e) {
+          err(null, e)
+        },
+        false
+      )
+    }
+    s.parentNode.insertBefore(o, s)
+  }
+
+  var asyncLoadWithFallBack = function (arr, success, reject) {
+    var currReject = function () {
+      reject()
+      arr.shift()
+      if (arr.length) async(arr[0], success, currReject)
+    }
+
+    async(arr[0], success, currReject)
+  }
+
+  asyncLoadWithFallBack(
+    [
+      'https://cdn.jsdelivr.net/npm/webfontloader@1.6.28/webfontloader.min.js',
+      'https://cdn.bootcss.com/webfont/1.6.28/webfontloader.js',
+      "/lib/webfontloader.min.js",
+    ],
+    asyncCb,
+    asyncErr
+  )
+</script>
+
+            <img class="loading" src="/assets/loading.svg" style="display: block; margin: 6rem auto 0 auto; width: 6rem; height: 6rem;" alt="loading">
+            <div class="container container-unloaded">
+                <main class="main post-page">
+    <article class="article-entry">
+        <h1 id="七神分析"><a href="#七神分析" class="headerlink" title="七神分析"></a>七神分析</h1><p>首先看抓到的请求头了解一下什么是七神协议，抓包使用的是reqable移动端和pc端，绕过验证直接hook 注册验证回调函数SSL_CTX_set_custom_verify，在libsscronet.so当中，参数就是要注册的回调函数，这个回调函数的返回值为0表示验证成功</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">hook1</span>(<span class="params"></span>)&#123;</span><br><span class="line">    <span class="keyword">let</span> SSL_CTX_set_custom_verify=<span class="title class_">Module</span>.<span class="title function_">getExportByName</span>(<span class="string">&quot;libsscronet.so&quot;</span>,<span class="string">&quot;SSL_CTX_set_custom_verify&quot;</span>);</span><br><span class="line">    <span class="title class_">Interceptor</span>.<span class="title function_">attach</span>(SSL_CTX_set_custom_verify,&#123;</span><br><span class="line">        <span class="attr">onEnter</span>:<span class="keyword">function</span>(<span class="params">args</span>)&#123;</span><br><span class="line">            <span class="title class_">Interceptor</span>.<span class="title function_">attach</span>(args[<span class="number">2</span>],&#123;</span><br><span class="line">                <span class="attr">onLeave</span>:<span class="keyword">function</span>(<span class="params">retval</span>)&#123;</span><br><span class="line">                    <span class="keyword">if</span>(retval&gt;<span class="number">0x0</span>)&#123;</span><br><span class="line">                        retval.<span class="title function_">replace</span>(<span class="number">0</span>);</span><br><span class="line">                    &#125;</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;)</span><br><span class="line">        &#125;,</span><br><span class="line">    &#125;)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>七神协议：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;x-perseus&quot;</span><span class="punctuation">:</span> <span class="string">&quot;7R777dPoecRObKBdezGHcQ9UVHsFhyMMa86jUJk93gnoKJ6+VctoYA22YStVE/o8riLiHEAdxO3giO/FTlpGrch78rIfhf8HX/NE1FFhDBnCU2vchrUbZ0biHexvpBjV1uicimnDL9HdvycqB6FubIws20n07pHpQexi1vyzyEBbC19P90vNA0fK7VCEXxsKGGghl8tii5nTwzUxUWM07d8UQs0v9viD2G1rbmtk+D6T3BGaUj0Pai+ruXllKunNsrigp7b1V/3bB0wN7TOKlRDIJd/dZQ8nhJyuYgJpl69SumSWn7xxwUT/UPXcWMZfnAij8+MaaZtyXsSP/OdrqaThgDY0itUgNXc39kHY1awT9wYCjXQBNiqE4uSUA1gmwr0YxEwGURJ0lP+kHBvD9qO99m6RCD6hzwkurR87dGdKfedo8B+SOL8KSGSLVib6kJVgqyyKjfs9VHAKe+rLR4Z66W6yz6nnt7Q66DZ5MKj226vOq1CnpRzsD1R4ECAWNkSqz2nmRbt/2vuWn0ql/HW0kK1SzjnoLPVCjIjSNN5dmOFXIQOl3vpznHbAD7qlte6/1v3NaBa1zHnNFWyYRh8UOLGaPnsOLELX8oyTGTxtIzNSUrQjv0f2AZbpCqjhvVAkH7RNuRpVSjstWkWs7DBWjdnv54h1yaHYwrSwoMOKVsm1M+h8L2TUHGJG9foke2t/FlAXqqwUv5Ep4iaH/f0tER4r1a9LXT86m0B92s32lfcvtr4gty1FxMsDABCTR3QrPOchYiY4Etfm5JpXkkPTeDtZWhHiYKq2vCjNXtErAPQfB2vbHOvqeRc8nRqLP8V9NumcWX0kbvk0mvsZ5NZlDnUGuzC58Z/+I+q3Psio5Gcdwvq65J3cnkyIMgI2FnfhSdF+8bD3p3LvoGVLzLtxHBt3gW7=&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-medusa&quot;</span><span class="punctuation">:</span> <span class="string">&quot;4VT1ao3O3kCkz1r7Z573ACRiUZSPiAAN5IrKnzzKf0TJ8D1vIbV8Y1ovAasDGPPaHRQ4coUTf04YT8g0O1BrJIHIbWpmYQVTlgCEiv0vMg8KPQmJ81IMHoFd+mW4jJbxnJTLaaTihOWouxWKkgjYm0nPtf/A6SE7pgBL73kszE67bKoTaeCWBfJm/zOv1jjC/Yr/G5EHVeh381vxlxtZHgoVR3FxWjHkCMjLYMAiSifjRELBiNqhZNR1mRUafXNspt3K9plcuoHqAtTSP1Db9cCEesfk31fkGALYx/PxO05gbCvZTzX226KjG4w/E4i2XSTozMI2L5o9wvXlkc+KoVc9OHwkkXn8l/n//Jf9+21o&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-argus&quot;</span><span class="punctuation">:</span> <span class="string">&quot;5lT1ag==&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-gorgon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;8404404e0404be108956c080c12ebee7a6cad2766dd29cb1d838&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-helios&quot;</span><span class="punctuation">:</span> <span class="string">&quot;KEkZBJjhJr0poduq5Q/sft5wNUc1dBswn968xhCtOOsh5/lh&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-ladon&quot;</span><span class="punctuation">:</span> <span class="string">&quot;JUtgMg==&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;x-khronos&quot;</span><span class="punctuation">:</span> <span class="string">&quot;1794462950&quot;</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>逆向的起点是CallServerInterceptor拦截器，用jadx搜索，定位到</p>
+<p><img src="/../images/image-20261114220423413.png" alt="image-20261114220423413"></p>
+<p>重点看executeCall函数，当请求包来的就会调用这个函数，跟进</p>
+<p><img src="/../images/image-20261114220505544.png" alt="image-20261114220505544"></p>
+<p>执行参数的execute，SsCall是接口类，hook查看参数实例的类名是什么</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">function</span> <span class="title function_">hookexecuteCall$___twin___</span>(<span class="params"></span>)&#123;</span><br><span class="line">    <span class="title class_">Java</span>.<span class="title function_">perform</span>(<span class="keyword">function</span>(<span class="params"></span>)&#123;</span><br><span class="line">        <span class="keyword">var</span> target = <span class="title class_">Java</span>.<span class="title function_">use</span>(<span class="string">&quot;com.bytedance.retrofit2.CallServerInterceptor&quot;</span>);</span><br><span class="line">    target[<span class="string">&quot;com_bytedance_retrofit2_CallServerInterceptor__executeCall$___twin___&quot;</span>].<span class="property">implementation</span>=<span class="keyword">function</span>(<span class="params">sscall</span>)&#123;</span><br><span class="line">        <span class="keyword">let</span> result=<span class="variable language_">this</span>[<span class="string">&quot;com_bytedance_retrofit2_CallServerInterceptor__executeCall$___twin___&quot;</span>](sscall);</span><br><span class="line">        <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`CallServerInterceptor.executeCall is called: ssCall=<span class="subst">$&#123;sscall.$className&#125;</span>`</span>);</span><br><span class="line">        <span class="keyword">var</span> methods=sscall.<span class="property">class</span>.<span class="title function_">getDeclaredMethods</span>();</span><br><span class="line">        <span class="keyword">for</span> (<span class="keyword">var</span> i = <span class="number">0</span>; i &lt; methods.<span class="property">length</span>; i++) &#123;</span><br><span class="line">            <span class="variable language_">console</span>.<span class="title function_">log</span>(methods[i].<span class="title function_">toString</span>());</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> result;</span><br><span class="line">    &#125;</span><br><span class="line">    </span><br><span class="line">    &#125;)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>发现是X.15FI，搜索相关代码，有条件的可以使用jadx的mcp，或者用garlic先反编译成Java然后喂给ai</p>
+<p>最后定位到X.15FH当中有一个匿名内部类，继承了X.15FF，jadx的注释显示这个匿名内部类就是X.15FI，而X.15FF继承了SsCall</p>
+<p><img src="/../images/image-20261114220921943.png" alt="image-20261114220921943"></p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line">所谓匿名内部类就是<span class="keyword">new</span> 父类&#123;</span><br><span class="line">    内部类的成员变量和方法</span><br><span class="line">&#125;</span><br><span class="line">例如</span><br><span class="line">    <span class="keyword">abstract</span> <span class="keyword">class</span> <span class="title class_">Animal</span> &#123;</span><br><span class="line">    <span class="keyword">abstract</span> <span class="keyword">void</span> <span class="title function_">speak</span><span class="params">()</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">Animal</span> <span class="variable">a</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">Animal</span>() &#123;   <span class="comment">// 匿名子类，继承 Animal</span></span><br><span class="line">            <span class="meta">@Override</span></span><br><span class="line">            <span class="keyword">void</span> <span class="title function_">speak</span><span class="params">()</span> &#123;</span><br><span class="line">                System.out.println(<span class="string">&quot;wang&quot;</span>);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;;</span><br><span class="line">        a.speak();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">编译后的内部类名是Test$<span class="number">1.</span><span class="keyword">class</span></span><br><span class="line"><span class="title class_">jadx</span>为什么知道是X.15FI可能是因为读取了dex的编译信息</span><br></pre></td></tr></table></figure>
+
+<p>重点看 public HttpURLConnection f207849n变量，这是整个请求包变量，hook赋值函数，查看类名发现是com.ttnet.org.chromium.net.urlconnection.CronetHttpURLConnection继承了HttpURLConnection</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">var</span> <span class="variable constant_">C15FI</span> = <span class="title class_">Java</span>.<span class="title function_">use</span>(<span class="string">&quot;X.15FI&quot;</span>);</span><br><span class="line"><span class="comment">// 先保存原始方法的引用</span></span><br><span class="line"><span class="keyword">var</span> originalLJJJJI = <span class="variable constant_">C15FI</span>[<span class="string">&quot;LJJJJI&quot;</span>];</span><br><span class="line"></span><br><span class="line"><span class="variable constant_">C15FI</span>[<span class="string">&quot;LJJJJI&quot;</span>].<span class="property">implementation</span> = <span class="keyword">function</span> (<span class="params">httpURLConnection</span>) &#123;</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(<span class="string">`C15FI.LJJJJI is called`</span>);</span><br><span class="line">    <span class="variable language_">console</span>.<span class="title function_">log</span>(httpURLConnection.<span class="property">$className</span>);</span><br><span class="line">    </span><br><span class="line">    <span class="comment">// 通过保存的引用，并显式传入 this 来调用原方法</span></span><br><span class="line">    <span class="comment">// 使用 .call(this, ...) 能确保 this 上下文正确传递</span></span><br><span class="line">    originalLJJJJI.<span class="title function_">call</span>(<span class="variable language_">this</span>, httpURLConnection);</span><br><span class="line">&#125;;</span><br><span class="line">由于是内部类，<span class="variable language_">this</span>[<span class="string">&quot;LJJJJI&quot;</span>](httpURLConnection)时<span class="variable language_">this</span>可能会变成<span class="literal">undefined</span></span><br></pre></td></tr></table></figure>
+
+<p>接着看com.ttnet.org.chromium.net.urlconnection.CronetHttpURLConnection类的结构，主要看startRequest函数，功能是将HttpURLConnection保存的请求包信息转为Cronet 的请求对象</p>
+
+    </article>
+    <!-- license -->
+        <div class="license-wrapper">
+            <p>Author：<a href="http://example.com">John Doe</a>
+            <p>Link：<a href="http://example.com/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/">http://example.com/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/</a>
+            <p>Publish date：<a href="http://example.com/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/">November 12th 2026, 1:53:29 pm</a>
+            <p>Update date：<a href="http://example.com/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/">November 14th 2026, 10:24:01 pm</a>
+            <p>License：本文采用<a rel="license noopener" target="_blank" href="http://creativecommons.org/licenses/by-nc/4.0/">知识共享署名-非商业性使用 4.0 国际许可协议</a>进行许可</p>
+        </div>
+    <!-- paginator -->
+    <ul class="post-paginator">
+        <li class="next">
+        </li>
+        <li class="previous">
+                <div class="prevSlogan">Previous Post</div>
+                <a href="/2026/11/07/CS%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E5%88%86%E6%9E%90/" title="CS流量特征分析">
+                    <div class="prevTitle">CS流量特征分析</div>
+                </a>
+        </li>
+    </ul>
+    <!-- comment -->
+        <div class="post-comment">
+            <!-- 来必力 City 版安装代码 -->
+
+            
+            
+            
+            <!-- utteranc评论 -->
+
+            <!-- partial('_partial/comment/changyan') -->
+            <!--PC版-->
+
+            
+            
+            
+        </div>
+    <!-- timeliness note -->
+    <!-- idea from: https://hexo.fluid-dev.com/posts/hexo-injector/#%E6%96%87%E7%AB%A0%E6%97%B6%E6%95%88%E6%80%A7%E6%8F%90%E7%A4%BA -->
+    <!-- Mathjax -->
+</main>
+
+                <!-- profile -->
+            </div>
+            <footer class="footer footer-unloaded">
+    <!-- social  -->
+        <div class="social">
+                            <a href="mailto:1938152830@qq.com" class="iconfont-archer email" title="email" ></a>
+                <a href="//github.com/xiluxixi" class="iconfont-archer github" target="_blank" title="github"></a>
+                <span class="iconfont-archer wechat" title="wechat">
+                    <img class="profile-qr" src="/assets/example_qr.png" />
+                </span>
+                <a href="/atom.xml" class="iconfont-archer rss" target="_blank" title="rss"></a>
+
+        </div>
+    <!-- powered by Hexo  -->
+    <div class="copyright">
+        <span id="hexo-power">Powered by <a href="https://hexo.io/" target="_blank">Hexo</a></span><span class="iconfont-archer power">&#xe635;</span><span id="theme-info">theme <a href="https://github.com/fi3ework/hexo-theme-archer" target="_blank">Archer</a></span>
+    </div>
+    <!-- website approve for Chinese user -->
+    <!-- 不蒜子  -->
+        <div class="busuanzi-container">
+                <span id="busuanzi_container_site_pv">PV: <span id="busuanzi_value_site_pv"></span> :)</span>
+        </div>
+</footer>
+
+        </div>
+        <!-- toc -->
+            <div class="toc-wrapper toc-wrapper-loding" style=    top:50vh;
+>
+                <div class="toc-catalog">
+                    <span class="iconfont-archer catalog-icon">&#xe613;</span><span>CATALOG</span>
+                </div>
+                <ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90"><span class="toc-number">1.</span> <span class="toc-text">七神分析</span></a></li></ol>
+            </div>
+        <!-- sidebar -->
+        <div class="sidebar sidebar-hide">
+    <ul class="sidebar-tabs sidebar-tabs-active-0">
+        <li class="sidebar-tab-archives"><span class="iconfont-archer">&#xe67d;</span><span class="tab-name">Archive</span></li>
+        <li class="sidebar-tab-tags"><span class="iconfont-archer">&#xe61b;</span><span class="tab-name">Tag</span></li>
+        <li class="sidebar-tab-categories"><span class="iconfont-archer">&#xe666;</span><span class="tab-name">Cate</span></li>
+    </ul>
+    <div class="sidebar-content sidebar-content-show-archive">
+        <div class="sidebar-panel-archives">
+    <!-- 在 ejs 中将 archive 按照时间排序 -->
+        
+        
+        
+        
+        
+        
+        
+    <div class="total-and-search">
+        <div class="total-archive">
+        Total : 7
+        </div>
+        <!-- search  -->
+    </div>
+    <div class="post-archive">
+            <div class="archive-year"> Invalid date </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">Invalid date</span>
+            <a class="archive-post-title" href="/2026/10/27/%E6%88%91%E7%9A%84%E7%AC%AC%E4%B8%80%E7%AF%87%E6%96%87%E7%AB%A0/">Hello World</a>
+        </li>
+                </ul>
+            <div class="archive-year"> 2026 </div>
+            <ul class="year-list">
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/12</span>
+            <a class="archive-post-title" href="/2026/11/12/%E6%8A%96%E9%9F%B3%E4%B8%83%E7%A5%9E%E5%88%86%E6%9E%90/">抖音七神分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">11/07</span>
+            <a class="archive-post-title" href="/2026/11/07/CS%E6%B5%81%E9%87%8F%E7%89%B9%E5%BE%81%E5%88%86%E6%9E%90/">CS流量特征分析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/29</span>
+            <a class="archive-post-title" href="/2026/10/29/%E5%B8%B8%E8%A7%81%E5%85%8D%E6%9D%80%E6%89%8B%E6%B3%95/">常见免杀手法</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/27</span>
+            <a class="archive-post-title" href="/2026/10/27/PIC-%E8%BD%BD%E8%8D%B7%E5%AD%A6%E4%B9%A0/">PIC 载荷学习</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/27</span>
+            <a class="archive-post-title" href="/2026/10/27/360%E5%8A%A0%E5%9B%BA%E8%A7%A3%E6%9E%90/">360加固解析</a>
+        </li>
+        <li class="archive-post-item">
+            <span class="archive-post-date">10/27</span>
+            <a class="archive-post-title" href="/2026/10/27/%E5%88%A9%E7%94%A8angr%E7%AC%A6%E5%8F%B7%E6%89%A7%E8%A1%8C%E5%8E%BB%E9%99%A4%E6%8E%A7%E5%88%B6%E6%B5%81%E5%B9%B3%E5%9D%A6%E5%8C%96/">利用angr符号执行去除控制流平坦化</a>
+        </li>
+            </ul>
+    </div>
+</div>
+
+        <div class="sidebar-panel-tags">
+    <div class="sidebar-tags-name">
+    </div>
+    <div class="iconfont-archer sidebar-tags-empty">&#xe678;</div>
+    <div class="tag-load-fail" style="display: none; color: #ccc; font-size: 0.6rem;">
+        缺失模块，请参考主题文档进行安装配置：https://github.com/fi3ework/hexo-theme-archer#%E5%AE%89%E8%A3%85%E4%B8%BB%E9%A2%98
+    </div> 
+    <div class="sidebar-tags-list"></div>
+</div>
+
+        <div class="sidebar-panel-categories">
+    <div class="sidebar-categories-name">
+    </div>
+    <div class="iconfont-archer sidebar-categories-empty">&#xe678;</div>
+    <div class="sidebar-categories-list"></div>
+</div>
+
+    </div>
+</div>
+
+        <!-- site-meta -->
+        <script>
+    var siteMetaRoot = "/"
+    if (siteMetaRoot === "undefined") {
+        siteMetaRoot = '/'
+    }
+    var siteMeta = {
+        url: "http://example.com",
+        root: siteMetaRoot,
+        author: "John Doe"
+    }
+</script>
+
+        <!-- import experimental options here -->
+        <!-- Custom Font -->
+
+        <!-- main func -->
+        <script src="/scripts/main.js"></script>
+        <!-- fancybox -->
+        <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0.36/dist/fancybox/fancybox.umd.js" onload="window.Fancybox.bind('[data-fancybox]')" defer></script>
+        <!-- algolia -->
+        <!-- busuanzi -->
+            <script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js" async></script>
+        <!-- async load share.js -->
+            <script src="/scripts/share.js" async></script>
+        <!-- mermaid -->
+    </body>
+</html>
